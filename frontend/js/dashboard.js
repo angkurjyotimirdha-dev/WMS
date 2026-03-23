@@ -15,9 +15,38 @@ document.addEventListener('DOMContentLoaded', () => {
   if (currentUser.role === 'admin') {
     document.getElementById('admin-nav').classList.remove('hidden');
   }
+  setupMap();
   loadComplaints();
   setupEventListeners();
 });
+
+let map, marker;
+
+function setupMap() {
+  if (map) {
+    return;
+  }
+
+  const defaultCoords = [20.5937, 78.9629]; // India center
+  map = L.map('map').setView(defaultCoords, 13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  map.on('click', function(e) {
+    const { lat, lng } = e.latlng;
+    if (marker) {
+      marker.setLatLng([lat, lng]);
+    } else {
+      marker = L.marker([lat, lng]).addTo(map);
+    }
+    document.getElementById('complaint-location').value = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+  });
+
+  setTimeout(() => {
+    map.invalidateSize();
+  }, 200);
+}
 
 function setupEventListeners() {
   document.getElementById('logout-btn').addEventListener('click', () => {
@@ -46,6 +75,12 @@ function showSection(section) {
   document.getElementById(`${section}-tab`).classList.add('active');
   document.querySelectorAll('main > div').forEach(div => div.classList.add('hidden'));
   document.getElementById(`${section}-section`).classList.remove('hidden');
+
+  if (section === 'submit' && map) {
+    setTimeout(() => {
+      map.invalidateSize();
+    }, 200);
+  }
 }
 
 async function loadComplaints() {
@@ -90,20 +125,24 @@ async function loadAdminComplaints() {
 function renderComplaints(complaints, containerId, isAdmin) {
   const container = document.getElementById(containerId);
   container.innerHTML = '';
+  container.classList.add('complaints-grid');
   if (complaints.length === 0) {
-    container.innerHTML = '<p>No complaints found.</p>';
+    container.classList.remove('complaints-grid');
+    container.innerHTML = '<div class="no-complaints">No complaints found.</div>';
     return;
   }
   complaints.forEach(complaint => {
     const card = document.createElement('div');
     card.className = 'complaint-card';
     card.innerHTML = `
-      <h3>${complaint.name}</h3>
-      <p><strong>Location:</strong> ${complaint.location}</p>
-      <p><strong>Waste Type:</strong> ${complaint.waste_type}</p>
-      <p><strong>Description:</strong> ${complaint.description}</p>
-      <p><strong>Status:</strong> <span class="status-badge status-${complaint.status.replace(' ', '-')}">${complaint.status}</span></p>
-      <p><strong>Submitted:</strong> ${new Date(complaint.created_at).toLocaleDateString()}</p>
+      <h3 class="complaint-title">${complaint.waste_type.charAt(0).toUpperCase() + complaint.waste_type.slice(1)}</h3>
+      <div class="complaint-details">
+        <p class="complaint-description">${complaint.description}</p>
+        <p><strong>Reported By:</strong> ${complaint.name}</p>
+        <p><strong>Location:</strong> ${complaint.location}</p>
+        <p><strong>Status:</strong> <span class="status-badge status-${complaint.status.replace(/\s+/g, '-').toLowerCase()}">${complaint.status}</span></p>
+        <p><strong>Submitted:</strong> ${new Date(complaint.created_at).toLocaleDateString()}</p>
+      </div>
       ${complaint.image_path ? `<img src="http://localhost:5000/${complaint.image_path}" alt="Complaint image" class="complaint-image">` : ''}
       ${isAdmin ? `<div class="admin-actions">
         <select id="status-${complaint.id}">
