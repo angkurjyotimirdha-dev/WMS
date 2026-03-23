@@ -143,7 +143,10 @@ function renderComplaints(complaints, containerId, isAdmin) {
         <p><strong>Status:</strong> <span class="status-badge status-${complaint.status.replace(/\s+/g, '-').toLowerCase()}">${complaint.status}</span></p>
         <p><strong>Submitted:</strong> ${new Date(complaint.created_at).toLocaleDateString()}</p>
       </div>
-      ${complaint.image_path ? `<img src="http://localhost:5000/${complaint.image_path}" alt="Complaint image" class="complaint-image">` : ''}
+      ${complaint.image_path ? 
+        `<img src="http://localhost:5000/uploads/${complaint.image_path}" alt="waste image" />` 
+        : ''
+      }
       ${isAdmin ? `<div class="admin-actions">
         <select id="status-${complaint.id}">
           <option value="pending" ${complaint.status === 'pending' ? 'selected' : ''}>Pending</option>
