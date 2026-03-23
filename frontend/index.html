@@ -13,8 +13,8 @@
       <h1>Smart Waste Management System</h1>
       <p>Report waste issues, track progress, and contribute to a cleaner environment.</p>
       <div class="hero-buttons">
-        <button id="hero-login-btn" onclick="document.querySelector('.container').scrollIntoView({behavior: 'smooth'})">Login</button>
-        <button id="hero-register-btn" onclick="document.querySelector('.container').scrollIntoView({behavior: 'smooth'})">Register</button>
+        <button id="hero-login-btn" onclick="showLogin(); document.querySelector('.container').scrollIntoView({behavior: 'smooth'})">Login</button>
+        <button id="hero-register-btn" onclick="showRegister(); document.querySelector('.container').scrollIntoView({behavior: 'smooth'})">Register</button>
       </div>
     </div>
   </section>
@@ -73,23 +73,27 @@
       <h1>Waste Management System</h1>
       <div class="auth-container">
         <div class="auth-tabs">
-          <button id="login-tab" class="active">Login</button>
-          <button id="register-tab">Register</button>
+          <button id="login-tab" class="active" onclick="showLogin()">Login</button>
+          <button id="register-tab" onclick="showRegister()">Register</button>
         </div>
-        <div id="login-form" class="auth-form">
-          <input type="email" id="login-email" placeholder="Email" required>
-          <input type="password" id="login-password" placeholder="Password" required>
-          <button id="login-btn">Login</button>
+        <div id="loginSection">
+          <div id="login-form" class="auth-form">
+            <input type="email" id="login-email" placeholder="Email" required>
+            <input type="password" id="login-password" placeholder="Password" required>
+            <button id="login-btn">Login</button>
+          </div>
         </div>
-        <div id="register-form" class="auth-form hidden">
-          <input type="text" id="register-name" placeholder="Name" required>
-          <input type="email" id="register-email" placeholder="Email" required>
-          <input type="password" id="register-password" placeholder="Password" required>
-          <select id="register-role">
-            <option value="user">User</option>
-            <option value="admin">Admin</option>
-          </select>
-          <button id="register-btn">Register</button>
+        <div id="registerSection" style="display: none;">
+          <div id="register-form" class="auth-form">
+            <input type="text" id="register-name" placeholder="Name" required>
+            <input type="email" id="register-email" placeholder="Email" required>
+            <input type="password" id="register-password" placeholder="Password" required>
+            <select id="register-role">
+              <option value="user">User</option>
+              <option value="admin">Admin</option>
+            </select>
+            <button id="register-btn">Register</button>
+          </div>
         </div>
       </div>
       <div id="message"></div>

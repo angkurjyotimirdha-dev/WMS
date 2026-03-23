@@ -3,8 +3,6 @@ const API_BASE = 'http://localhost:5000/api';
 document.addEventListener('DOMContentLoaded', () => {
   const loginTab = document.getElementById('login-tab');
   const registerTab = document.getElementById('register-tab');
-  const loginForm = document.getElementById('login-form');
-  const registerForm = document.getElementById('register-form');
   const loginBtn = document.getElementById('login-btn');
   const registerBtn = document.getElementById('register-btn');
   const messageDiv = document.getElementById('message');
@@ -12,15 +10,13 @@ document.addEventListener('DOMContentLoaded', () => {
   loginTab.addEventListener('click', () => {
     loginTab.classList.add('active');
     registerTab.classList.remove('active');
-    loginForm.classList.remove('hidden');
-    registerForm.classList.add('hidden');
+    showLogin();
   });
 
   registerTab.addEventListener('click', () => {
     registerTab.classList.add('active');
     loginTab.classList.remove('active');
-    registerForm.classList.remove('hidden');
-    loginForm.classList.add('hidden');
+    showRegister();
   });
 
   loginBtn.addEventListener('click', async () => {
@@ -77,3 +73,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 3000);
   }
 });
+
+function showLogin() {
+  document.getElementById("loginSection").style.display = "block";
+  document.getElementById("registerSection").style.display = "none";
+}
+
+function showRegister() {
+  document.getElementById("loginSection").style.display = "none";
+  document.getElementById("registerSection").style.display = "block";
+}
