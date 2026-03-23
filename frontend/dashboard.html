@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Waste Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Waste Management System</h1>
+    <div class="user-info">
+      <span id="user-name"></span>
+      <button id="logout-btn">Logout</button>
+    </div>
+  </header>
+  <nav>
+    <button id="dashboard-tab" class="active">My Complaints</button>
+    <button id="submit-tab">Submit Complaint</button>
+    <div id="admin-nav" class="hidden">
+      <button id="admin-tab">Admin Panel</button>
+    </div>
+  </nav>
+  <main>
+    <div id="dashboard-section">
+      <h2>My Complaints</h2>
+      <div id="complaints-list"></div>
+    </div>
+    <div id="submit-section" class="hidden">
+      <h2>Submit New Complaint</h2>
+      <form id="complaint-form">
+        <input type="text" id="complaint-name" placeholder="Your Name" required>
+        <input type="text" id="complaint-location" placeholder="Location" required>
+        <select id="waste-type" required>
+          <option value="">Select Waste Type</option>
+          <option value="plastic">Plastic</option>
+          <option value="organic">Organic</option>
+          <option value="metal">Metal</option>
+          <option value="e-waste">E-waste</option>
+          <option value="other">Other</option>
+        </select>
+        <textarea id="description" placeholder="Description" required></textarea>
+        <input type="file" id="image" accept="image/*">
+        <button type="submit">Submit Complaint</button>
+      </form>
+    </div>
+    <div id="admin-section" class="hidden">
+      <h2>Admin Dashboard</h2>
+      <div class="filters">
+        <select id="filter-waste-type">
+          <option value="">All Waste Types</option>
+          <option value="plastic">Plastic</option>
+          <option value="organic">Organic</option>
+          <option value="metal">Metal</option>
+          <option value="e-waste">E-waste</option>
+          <option value="other">Other</option>
+        </select>
+        <select id="filter-status">
+          <option value="">All Statuses</option>
+          <option value="pending">Pending</option>
+          <option value="in progress">In Progress</option>
+          <option value="completed">Completed</option>
+        </select>
+        <button id="apply-filters">Apply Filters</button>
+      </div>
+      <div id="admin-complaints-list"></div>
+    </div>
+  </main>
+  <div id="message"></div>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
