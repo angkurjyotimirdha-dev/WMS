@@ -1,6 +1,6 @@
 # Waste Management System
 
-A full-stack web application for managing waste complaints with user authentication and admin panel.
+A comprehensive full-stack web application designed to streamline waste management by allowing users to submit complaints with location details and images, while providing administrators with tools to manage and resolve these complaints efficiently.
 
 ## Features
 
@@ -8,15 +8,26 @@ A full-stack web application for managing waste complaints with user authenticat
 - Submit waste complaints with image uploads
 - View and manage complaint status
 - Admin dashboard for managing all complaints
-- Responsive design
+- Modern UI with improved layout and design
+- Card-based dashboard for complaints
+- Map-based location selection using Leaflet.js
+- Image upload and display in complaints
+- Responsive design improvements
 
 ## Tech Stack
 
-- **Frontend:** HTML, CSS, JavaScript
+- **Frontend:** HTML, CSS, JavaScript, Leaflet.js
 - **Backend:** Node.js, Express.js
 - **Database:** MySQL
 - **Authentication:** JWT
 - **File Upload:** Multer
+
+## Key Functionalities
+
+- User authentication and authorization
+- Complaint submission with image uploads
+- Interactive map-based location selection
+- Dashboard for tracking complaint status
 
 ## Setup Instructions
 
@@ -93,6 +104,12 @@ Then open http://localhost:3000.
 - `POST /api/complaints` - Create complaint
 - `PUT /api/complaints/:id` - Update complaint
 - `DELETE /api/complaints/:id` - Delete complaint
+
+## Future Enhancements
+
+- AI-powered chatbot assistant for user support
+- Email notifications for complaint updates
+- Forgot password functionality
 
 ## Project Structure
 
