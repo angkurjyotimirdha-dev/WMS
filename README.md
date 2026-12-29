@@ -41,7 +41,7 @@ A comprehensive full-stack web application designed to streamline waste manageme
 
 ```bash
 git clone <repository-url>
-cd wms
+cd WMS
 ```
 
 ### 2. Setup MySQL Database
